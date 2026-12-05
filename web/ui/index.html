@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>websec-probe</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="page-head">
+  <h1>websec-probe</h1>
+  <p class="sub">Test only systems you own or are allowed to test.</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="h-profile">
+    <h2 id="h-profile">Profile</h2>
+    <div class="row">
+      <label class="field"><span class="label">Saved profiles</span>
+        <select id="profile-list" autocomplete="off"><option value="">(new profile)</option></select>
+      </label>
+      <label class="field"><span class="label">Profile name</span>
+        <input id="profile-name" autocomplete="off" placeholder="e.g. internal-app" pattern="[A-Za-z0-9_\-]{1,60}" maxlength="60">
+      </label>
+      <div class="buttons">
+        <button type="button" id="save-button">Save profile</button>
+        <button type="button" id="delete-button" class="secondary">Delete</button>
+        <button type="button" id="new-button" class="secondary">New profile</button>
+        <button type="button" id="import-button" class="secondary">Import JSON config</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <p id="profile-status" class="status" role="status"></p>
+    <p class="note">Profiles are saved in the <code>profiles/</code> folder in the same format as the command-line config file. Passwords, tokens and cookies are not saved: they are replaced with variables such as <code>${WSP_PASS}</code> or <code>${WSP_TOKEN}</code> and asked for again when you run.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-target">
+    <h2 id="h-target">Target</h2>
+    <div id="target-area"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-login">
+    <h2 id="h-login">Sign-in (account A)</h2>
+    <p class="note">Optional. With a sign-in, pages behind the login, CSRF and access control can be tested.</p>
+    <div id="login-area"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-checks">
+    <h2 id="h-checks">Checks</h2>
+    <div id="checks-area"></div>
+  </section>
+
+  <section class="panel run" aria-labelledby="h-run">
+    <h2 id="h-run">Run</h2>
+    <label class="confirm"><input type="checkbox" id="confirm-authorized" autocomplete="off"> I own the target system or I am allowed to test it.</label>
+    <label class="confirm"><input type="checkbox" id="headers-only" autocomplete="off"> Light mode: only read headers, CORS and network ports. No attack payloads are sent.</label>
+    <div class="buttons">
+      <button type="button" id="run-button" class="primary">Run test</button>
+      <button type="button" id="stop-button" class="secondary" hidden>Stop</button>
+    </div>
+    <ul id="problems" class="problems" aria-live="polite"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="h-results" id="results" hidden>
+    <h2 id="h-results">Results</h2>
+    <p id="run-status" class="status" role="status"></p>
+    <div id="totals" class="totals"></div>
+    <div id="groups"></div>
+    <div id="report-links"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-reports">
+    <h2 id="h-reports">Recent reports</h2>
+    <ul id="report-list" class="report-list"></ul>
+  </section>
+</main>
+
+<dialog id="variables-dialog">
+  <form method="dialog">
+    <h2>Values for this run</h2>
+    <p class="note">These values stay in this open page only and are never written to disk. Leave a field empty to use the environment variable with the same name on this machine.</p>
+    <div id="variables-area"></div>
+    <div class="buttons">
+      <button value="run" class="primary">Run</button>
+      <button value="cancel" class="secondary" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

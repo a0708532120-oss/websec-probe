@@ -1,0 +1,8 @@
+reports/
+profiles/
+node_modules/
+.env
+*.local.json
+# folder names used by earlier local versions
+bao-cao/
+ho-so/

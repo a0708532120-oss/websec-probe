@@ -1,0 +1,59 @@
+{
+  "name": "my-app",
+  "baseUrl": "https://app.example.com",
+  "delayMs": 100,
+
+  "pages": ["/", "/login", "/no-such-page", "/api/health"],
+
+  "cors": ["/api/me", "/api/health"],
+
+  "login": {
+    "url": "/api/auth/login",
+    "method": "POST",
+    "body": { "username": "${WSP_USER}", "password": "${WSP_PASS}" },
+    "verify": "/api/me"
+  },
+
+  "storedXss": [
+    {
+      "name": "post a comment",
+      "method": "POST",
+      "url": "/api/comments",
+      "body": { "text": "{{PAYLOAD}}" },
+      "readBack": [{ "url": "/api/comments" }]
+    }
+  ],
+
+  "reflectedXss": [{ "url": "/search?q={{PAYLOAD}}" }],
+
+  "upload": {
+    "url": "/api/upload",
+    "fileField": "file",
+    "extraFields": { "clientId": "test{{ID}}" },
+    "idPath": "file.id",
+    "downloadUrl": "/api/files/{{ID}}"
+  },
+
+  "openRedirect": [{ "url": "/login?returnTo={{URL}}" }],
+
+  "csrf": [{ "url": "/api/comments", "method": "POST", "body": { "text": "csrf-test" } }],
+
+  "sql": [{ "name": "search", "url": "/api/search?q={{PAYLOAD}}" }],
+
+  "ports": {},
+
+  "loginB": {
+    "url": "/api/auth/login",
+    "method": "POST",
+    "body": { "username": "${WSP_USER_B}", "password": "${WSP_PASS_B}" },
+    "verify": "/api/me"
+  },
+
+  "idor": [
+    {
+      "name": "view another user's order",
+      "url": "/api/orders/{{ID}}",
+      "create": { "url": "/api/orders", "method": "POST", "body": { "product": "test" }, "idPath": "id" }
+    }
+  ]
+}

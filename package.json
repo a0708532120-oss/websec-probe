@@ -1,0 +1,30 @@
+{
+  "name": "websec-probe",
+  "version": "1.2.0",
+  "description": "Dependency-free web security tester: XSS, clickjacking, CSP, CORS, information exposure, CSRF, SQL injection, IDOR and open ports. Command line with HTML, Markdown and SARIF reports, plus a local web UI.",
+  "license": "MIT",
+  "author": "NganNH",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a0708532120-oss/websec-probe.git"
+  },
+  "keywords": [
+    "security",
+    "pentest",
+    "xss",
+    "csrf",
+    "sql-injection",
+    "idor",
+    "cors",
+    "sarif"
+  ],
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "probe": "node probe.mjs",
+    "ui": "node web/server.mjs --open",
+    "test": "node test/self-test.mjs && node test/self-test-web.mjs",
+    "attacker-page": "node tools/attacker-page.mjs"
+  }
+}
