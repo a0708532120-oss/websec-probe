@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { discoverSite, suggestConfig } from '../src/discover.mjs';
 import { resolveVars } from '../src/http.mjs';
 import { writeReport } from '../src/report.mjs';
 import { getBaseUrl, runProbe } from '../src/run.mjs';
@@ -203,8 +204,27 @@ export async function createWebServer({
     }
 
     if (u.pathname === '/api/run' && method === 'POST') return run(req, res);
+    if (u.pathname === '/api/discover' && method === 'POST') return discover(req, res);
 
     return sendJson(res, 404, { error: 'No such API' });
+  }
+
+  async function discover(req, res) {
+    if (running) return sendJson(res, 409, { error: 'A test run is already in progress. Wait for it to finish or stop it, then try again.' });
+    const body = await readJson(req);
+    if (body.confirmAuthorized !== true) return sendJson(res, 400, { error: 'Confirm that you own the target system or are allowed to test it' });
+    const baseUrl = typeof body.baseUrl === 'string' ? body.baseUrl.trim() : '';
+    if (!/^https?:\/\/[^/\s]+/i.test(baseUrl)) return sendJson(res, 400, { error: 'The base URL must start with http:// or https://' });
+    running = true;
+    try {
+      const discovery = await discoverSite(baseUrl);
+      const { config, notes } = suggestConfig(discovery, baseUrl);
+      return sendJson(res, 200, { config, notes, found: { pages: discovery.pages.length, forms: discovery.forms.length, queryUrls: discovery.queryPages.length } });
+    } catch (e) {
+      return sendJson(res, 502, { error: `Could not reach ${baseUrl}: ${e.message}` });
+    } finally {
+      running = false;
+    }
   }
 
   async function run(req, res) {

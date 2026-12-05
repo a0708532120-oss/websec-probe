@@ -24,7 +24,7 @@
   "scripts": {
     "probe": "node probe.mjs",
     "ui": "node web/server.mjs --open",
-    "test": "node test/self-test.mjs && node test/self-test-web.mjs",
+    "test": "node test/self-test.mjs && node test/self-test-web.mjs && node test/self-test-discover.mjs",
     "attacker-page": "node tools/attacker-page.mjs"
   }
 }

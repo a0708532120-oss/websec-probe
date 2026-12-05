@@ -68,7 +68,18 @@ node web/server.mjs --open
 ```
 
 On Windows you can double-click `start-ui.cmd`. The command prints a link like `http://127.0.0.1:8686/?token=...` and
-`--open` opens it in your browser. On the page:
+`--open` opens it in your browser. The short way, for a site you do not already have a config for:
+
+1. Paste the base URL into the Target panel.
+2. Tick the authorization box under "Run".
+3. Click "Scan and suggest settings". The tool reads a handful of pages on that address with plain GET requests,
+   no sign-in and no payload, and fills in a starting config: the pages to check, a sign-in form if it found one,
+   forms it can send a test payload to, and URLs with a query parameter. A note under the button lists what it
+   found and what still needs your attention, such as a username and password to type in.
+4. Check the fields it filled in, add anything it could not guess (a second test account for access control, an
+   upload address, data the application needs that a public crawl cannot see), then click "Run test".
+
+You can skip the scan and fill in the form by hand instead:
 
 1. Enter the base URL and the pages whose headers should be checked.
 2. Choose a sign-in method if needed: a sign-in endpoint, an existing token or an existing cookie.
@@ -77,7 +88,10 @@ On Windows you can double-click `start-ui.cmd`. The command prints a link like `
    Markdown and SARIF reports.
 
 Change the port with `--port 8687`. One run at a time is allowed. "Stop" ends the run after the step in progress and
-writes no report for it.
+writes no report for it. A scan cannot find everything: a single-page application that draws its screens with
+JavaScript, a form behind a login the scan has no account for, or an endpoint called only from another app, need to
+be added by hand. The suggested config is a starting point, not a finished one, and you are responsible for
+reviewing it before you run it.
 
 A profile is a saved config in the `profiles/` folder (ignored by git). It has the same format as a command-line
 config, so `node probe.mjs profiles/my-app.json` works too. "Import JSON config" loads an existing config file into

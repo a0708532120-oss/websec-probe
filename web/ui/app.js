@@ -855,6 +855,35 @@ async function loadReportList() {
   );
 }
 
+// ---------------------------------------------------------------- quick scan
+
+const setScanStatus = (message, kind = '') => {
+  const p = $('#scan-status');
+  p.textContent = message;
+  p.className = `status ${kind}`;
+};
+
+async function scanTarget() {
+  const url = target.baseUrl.get();
+  if (!url || !/^https?:\/\//i.test(url)) return setScanStatus('Enter a base URL starting with http:// or https:// first.', 'fail');
+  if (!$('#confirm-authorized').checked) return setScanStatus('Tick "I own the target system or I am allowed to test it" under Run first.', 'fail');
+  $('#scan-button').disabled = true;
+  $('#scan-notes').replaceChildren();
+  setScanStatus('Scanning a few pages of the site (read-only, no sign-in, no payload)...');
+  try {
+    const { config, notes, found } = await api('/api/discover', { method: 'POST', body: { baseUrl: url, confirmAuthorized: true } });
+    fillForm(config);
+    if (!$('#profile-name').value) $('#profile-name').value = toProfileName(config.name);
+    setScanStatus(`Scan done: ${found.pages} page(s), ${found.forms} form(s), ${found.queryUrls} URL(s) with a query parameter. Review what was filled in below before running.`, 'pass');
+    $('#scan-notes').replaceChildren(...notes.map((m) => el('li', { text: m })));
+  } catch (err) {
+    setScanStatus(err.message, 'fail');
+  } finally {
+    $('#scan-button').disabled = false;
+  }
+}
+$('#scan-button').addEventListener('click', () => scanTarget());
+
 // ---------------------------------------------------------------- start-up
 
 (async () => {

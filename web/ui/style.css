@@ -101,6 +101,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .run .confirm { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
 .problems { margin: 10px 0 0; padding-left: 20px; color: var(--fail); font-size: 0.88rem; }
 .problems .hint { color: var(--muted); }
+.notes-list { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 0.88rem; }
+.notes-list:empty { display: none; }
 
 .totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
 .total { border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; font-size: 0.85rem; font-weight: 600; }

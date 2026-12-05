@@ -37,7 +37,13 @@
 
   <section class="panel" aria-labelledby="h-target">
     <h2 id="h-target">Target</h2>
+    <p class="note">New here? Enter the base URL, tick the authorization box under "Run" below, then click "Scan and suggest settings". The tool reads a few public pages (no login, no payload) and fills in a starting config for you to review.</p>
     <div id="target-area"></div>
+    <div class="buttons">
+      <button type="button" id="scan-button" class="secondary">Scan and suggest settings</button>
+    </div>
+    <p id="scan-status" class="status" role="status"></p>
+    <ul id="scan-notes" class="notes-list" aria-live="polite"></ul>
   </section>
 
   <section class="panel" aria-labelledby="h-login">
